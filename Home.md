@@ -1,4 +1,4 @@
 # Welcome to the Deccan Engine wiki!
 
-- Know the [dependencies](Dependencies.md) used
-- Get the steps to [build](Building.md) the project
+- Know the [dependencies](https://github.com/deccanengine/deccanengine/wiki/Dependencies) used
+- Get the steps to [build](https://github.com/deccanengine/deccanengine/wiki/Building) the project
