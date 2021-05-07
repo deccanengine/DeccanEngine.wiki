@@ -16,27 +16,31 @@ For Debian/Ubuntu, it is:
 ```sh
 sudo apt install build-essential git
 ```
-
 For Fedora,
 ```sh
 sudo dnf install git
 ```
-
-
+For Arch Linux,
+```sh
+sudo pacman -S git
+```
 It is preferred to get meson from pip:
 ```sh
 pip3 install meson
 ```
 More info here: https://mesonbuild.com/Getting-meson.html  
 
-
-Deccan Engine also uses SDL2 and SDL2_ttf, they can be installed as follows (*optional* but *recommended*):
+Deccan Engine also uses SDL2 and SDL2_ttf, they can be installed as follows (*optional* but *recommended* and in some platforms, this might be a necessary step):
 ```sh
 sudo apt install libsdl2-dev libsdl2-ttf-dev
 ```
 or if using Fedora,
 ```sh
 sudo dnf install SDL2-devel SDL2_ttf-devel
+```
+or for Arch Linux,
+```sh
+sudo pacman -S libsdl2-dev libsdl2-ttf-dev
 ```
 If the above step is not done then they are fetched using Meson's WrapDB and compiled and used. (Note that SDL in WrapDB is slightly old and is incomplete, but not too broken for common use cases)
 
