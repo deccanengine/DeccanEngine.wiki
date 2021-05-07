@@ -30,9 +30,9 @@ pip3 install meson
 More info here: https://mesonbuild.com/Getting-meson.html  
 
 
-Deccan Engine also uses SDL2 and SDL2_ttf, they can be installed as follows (*optional*):
+Deccan Engine also uses SDL2 and SDL2_ttf, they can be installed as follows (*optional* but *recommended*):
 ```sh
-sudo apt install libsdl2-dev libsdl2_ttf-dev
+sudo apt install libsdl2-dev libsdl2-ttf-dev
 ```
 or if using Fedora,
 ```sh
