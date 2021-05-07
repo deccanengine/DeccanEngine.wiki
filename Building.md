@@ -44,6 +44,23 @@ sudo pacman -S libsdl2-dev libsdl2-ttf-dev
 ```
 If the above step is not done then they are fetched using Meson's WrapDB and compiled and used. (Note that SDL in WrapDB is slightly old and is incomplete, but not too broken for common use cases)
 
+### MacOS
+Just install the dependencies using brew
+```
+brew install git
+```
+
+Meson can be installed using pip:
+```
+pip3 install meson
+```
+
+You can also install SDL2 and SDL2_ttf with brew if you want, otherwise WrapDB version is used, see Linux's end instructions for more on potential issues:
+```
+brew install sdl2
+brew install sdl2_ttf
+```
+
 ### Windows (Non-POSIX)
 You need MSVC dev tools or mingw for compilation
 For MSVC, You can get it with whatever way it is recommended on windows by Microsoft, 
