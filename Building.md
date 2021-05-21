@@ -3,79 +3,54 @@
 ## Workflow dependenies
 Name    | Version
 --------|--------
-meson   | 0.57.2
+cmake   | 3.16.0+
 ninja   | 1.8.2
 git     | 2.17.1
-python3 | 3.6.9+
 
-## Platform specific steps
-### Linux
+*For Linux and Mac, ninja is optional as you can use make instead*
+
+## Linux
 First install the required dependencies using the package manager of your distribution
 
-For Debian/Ubuntu, it is:
+Debian/Ubuntu: 
 ```sh
-sudo apt install build-essential git
-```
-For Fedora,
-```sh
-sudo dnf install git
-```
-For Arch Linux,
-```sh
-sudo pacman -S git
-```
-It is preferred to get meson from pip:
-```sh
-pip3 install meson
-```
-More info here: https://mesonbuild.com/Getting-meson.html  
+sudo apt install build-essential git cmake ninja-build libsdl2-dev libsdl2-ttf-dev
+```  
 
-Deccan Engine also uses SDL2 and SDL2_ttf, they can be installed as follows (*optional* but *recommended* and in some platforms, this might be a necessary step):
+Fedora: 
 ```sh
-sudo apt install libsdl2-dev libsdl2-ttf-dev
-```
-or if using Fedora,
-```sh
-sudo dnf install SDL2-devel SDL2_ttf-devel
-```
-or for Arch Linux,
-```sh
-sudo pacman -S libsdl2-dev libsdl2-ttf-dev
-```
-If the above step is not done then they are fetched using Meson's WrapDB and compiled and used. (Note that SDL in WrapDB is slightly old and is incomplete, but not too broken for common use cases)
+sudo dnf install git cmake ninja-build SDL2-devel SDL2_ttf-devel
+``` 
 
-### MacOS
+Arch Linux: 
+```sh
+sudo pacman -S git cmake ninja-build libsdl2-dev libsdl2-ttf-dev
+```
+
+## MacOS
 Just install the dependencies using brew
 ```
-brew install git
+brew install git cmake ninja-build sdl2 sdl2_ttf
 ```
 
-Meson can be installed using pip:
-```
-pip3 install meson
-```
-
-You can also install SDL2 and SDL2_ttf with brew if you want, otherwise WrapDB version is used, see Linux's end instructions for more on potential issues:
-```
-brew install sdl2
-brew install sdl2_ttf
-```
-
-### Windows (Non-POSIX)
-You need MSVC dev tools or mingw for compilation
+## Windows
+You need MSVC dev tools or mingw for compilation.  
 For MSVC, You can get it with whatever way it is recommended on windows by Microsoft, 
 https://docs.microsoft.com/en-us/cpp/build/building-on-the-command-line
 
 For MinGW, download it and set it up on your %PATH%,
 https://sourceforge.net/projects/mingw-w64/
 
-You also need to install Python3 using its official installer,
-https://www.python.org/downloads/
+Finally install cmake, https://cmake.org/  
+You should also install ninja for non-MSVC compilers, https://ninja-build.org/
 
-Finally, install meson and ninja,
-https://mesonbuild.com/Getting-meson.html
+Since, windows lack a proper package manager, SDL and SDL_ttf is obtained using nuget.
+Get nuget from https://www.nuget.org/
 
-For SDL and SDL_ttf dependencies, WrapDB is the only option on Windows as Windows lack a standard system package manager.
+Run the batch script, exactly after [getting the sources](#getting-sources)
+```cmd
+cmd /c "scripts\install_sdl_on_windows.bat"
+```
 
 ## Getting sources
 Using git,
@@ -87,24 +62,32 @@ cd deccanengine
 ## Building
 Once successfully cloned, generate build files using
 ```sh
-meson builddir
+cmake -S . -B builddir -G Ninja
 ```
+
+remove the ``-G Ninja`` part to use make instead
 
 And build using
 ```sh
-ninja -C builddir
+cmake --build builddir
 ```
 
-By default, build files are generated for debug mode, switch to release using,
+By default, build files are generated for Release mode, switch to Debug using,
 ```sh
-meson builddir --buildtype=release
+cmake -S . -B builddir -DCMAKE_BUILD_TYPE=Debug
 ```
 
 You can use a different compiler by,
 ```
-env CC=clang CXX=clang++ meson builddir
+cmake -S . -B builddir -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 ```
 Note: env might not be available on Windows
+
+On windows, you can generate Visual Studio build files as follows:
+```
+cmake -S . -B builddir -G "Visual Studio 16 2019"
+```
+#### Note for non-CMake users: All commands containing ``cmake -S ...`` is generation command while ``cmake --build ...`` is the actual build command. You have to re-run the build command each time after you run a generation command
 
 ## Cross-compilation
 *To be added soon*
